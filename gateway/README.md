@@ -213,9 +213,17 @@ learners who already have a chat recorded for that resource link.
 
 ## Deploy
 
+On a fresh server, `sudo ./install.sh` from the repository root does steps 1-2
+for you (enable the LTI gateway when prompted) using the dockerized nginx
+front end described in `docker/readme.txt`. To do it by hand, or to add this
+on an existing install:
+
 1. Set `LTI_PUBLIC_URL`, `LTI_GATEWAY_SECRET_KEY`, `LTI_GATEWAY_API_TOKEN`
    (`openssl rand -hex 32`) in `docker/.env`, and `START_LTI=true`; run `docker/start.sh`.
-2. Install `docker/nginx-lti.example.conf` (set `server_name` and certificates).
+2. Render `docker/nginx-lti.example.conf` (set `server_name` and certificates)
+   into `docker/nginx/conf.d/` and reload (`docker exec fcr-nginx nginx -s
+   reload`), or install it as a host nginx site if you're not using the
+   dockerized front end.
 3. In Moodle: *Site administration > Plugins > Activity modules > External tool >
    Manage tools > configure a tool manually*, LTI version 1.3, public key type
    "JWK keyset", using the URLs from `https://<LTI_PUBLIC_URL>/lti/config`. Enable

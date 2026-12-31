@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Removes this project's containers and networks (Open WebUI, Moodle, LTI gateway, PostgreSQL, CloudBeaver).
+# Removes this project's containers and networks (nginx, Open WebUI, Moodle, LTI gateway, PostgreSQL, CloudBeaver).
 # Volumes (databases, uploads, Moodle data) are kept unless --volumes is given.
 set -euo pipefail
 
@@ -30,8 +30,8 @@ fi
 export LTI_PUBLIC_URL="${LTI_PUBLIC_URL:-https://unused}"
 export LTI_GATEWAY_SECRET_KEY="${LTI_GATEWAY_SECRET_KEY:-unused}"
 
-for name in lti openwebui postgres; do
+for name in nginx lti openwebui postgres; do
   docker compose -f "$script_dir/docker-compose-$name.yml" down "${args[@]}"
 done
 
-printf 'Removed Open WebUI, LTI gateway, PostgreSQL and CloudBeaver containers.\n'
+printf 'Removed nginx, Open WebUI, LTI gateway, PostgreSQL and CloudBeaver containers.\n'
