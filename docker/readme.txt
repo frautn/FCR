@@ -9,6 +9,14 @@ below this point happens automatically for the stock Open WebUI and LTI
 gateway; read on for manual setups (CloudBeaver's public host, the LTI admin
 activity) that install.sh does not configure.
 
+When UFW is selected, the installer also handles the unconditional IPv4 INPUT
+reject rule shipped with OCI Ubuntu images: it adds HTTP/HTTPS accepts before
+that rule in the live firewall and, when present, /etc/iptables/rules.v4.
+Those accepts bypass later UFW rules; remove them from both places if web
+access is no longer wanted. Other host firewalls and cloud security lists or
+network security groups still need their own ingress rules. Docker-published
+ports can bypass UFW, so restrict them separately.
+
 start.sh
 --------
 It starts Postgres, waits for it to become healthy, starts CloudBeaver, then starts Open WebUI. Set POSTGRES_USER, POSTGRES_PASSWORD, POSTGRES_DB, and OPENAI_API_KEY in the environment before running it; OPENAI_API_BASE_URL is configurable too.

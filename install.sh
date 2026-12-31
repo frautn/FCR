@@ -195,13 +195,14 @@ docker compose -f "$docker_dir/docker-compose-nginx.yml" up -d
 # ---------------------------------------------------------------------------
 # 7. Optional firewall
 # ---------------------------------------------------------------------------
-read -r -p "Configure UFW to allow only SSH, HTTP and HTTPS? [Y/n] " fw
+read -r -p "Configure UFW to allow SSH, HTTP and HTTPS? [Y/n] " fw
 if [[ ! "$fw" =~ ^[Nn]$ ]]; then
   command -v ufw >/dev/null 2>&1 || apt-get install -y ufw
   ufw allow OpenSSH
   ufw allow 80/tcp
   ufw allow 443/tcp
   ufw --force enable
+  bash "$script_dir/docker/configure-oci-firewall.sh" /etc/iptables/rules.v4
 fi
 
 log "Done"

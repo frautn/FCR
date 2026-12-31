@@ -1,3 +1,36 @@
+
+Run the first two commands **on your local machine**, from the directory containing the files. Replace the server username and address:
+
+```bash
+ssh YOUR_USER@YOUR_SERVER 'umask 077 && mkdir -p ~/cert-upload'
+scp domain.cert.pem private.key.pem YOUR_USER@YOUR_SERVER:cert-upload/
+```
+
+Then SSH to the server and run:
+
+```bash
+DOMAIN=example.com
+DIR="/etc/letsencrypt/manual/$DOMAIN"
+
+sudo install -d -o root -g root -m 700 "$DIR"
+sudo install -o root -g root -m 644 "$HOME/cert-upload/domain.cert.pem" "$DIR/fullchain.pem"
+sudo install -o root -g root -m 600 "$HOME/cert-upload/private.key.pem" "$DIR/privkey.pem"
+```
+
+In the installer, use these paths for the certificate and private key:
+
+```text
+/etc/letsencrypt/manual/example.com/fullchain.pem
+
+/etc/letsencrypt/manual/retag.lat/fullchain.pem
+
+/etc/letsencrypt/manual/example.com/privkey.pem
+/etc/letsencrypt/manual/retag.lat/privkey.pem
+```
+
+If `domain.cert.pem` doesn’t include the issuer’s intermediate certificate(s), add them to `fullchain.pem` after the domain certificate. You don’t need to upload `public.key.pem`.
+
+
 Everything looks complete and validated. Here's a summary of what I built:
 
 ## Summary
