@@ -231,7 +231,14 @@ on an existing install:
    grade sync and column management"), and set "Default launch container" to
    "New window" (cookies in iframes are often blocked).
 4. Copy the values Moodle shows (Platform ID, Client ID, Deployment ID, and its
-   authentication/token/keyset URLs) into `platforms.json`:
+   authentication/token/keyset URLs) into `platforms.json`. Run
+   `gateway/register-platform.sh` and follow the prompts; it merges the new
+   registration into the existing file (preserving other issuers and other
+   clients on the same issuer), deploys it to the running `lti-gateway`
+   container, and restarts it. Set `PLATFORMS_FILE` to use a different local
+   file, or `GATEWAY_CONTAINER` if the container isn't named `lti-gateway`.
+
+   To edit `platforms.json` by hand instead:
 
   (This is an example using multiple sites, and also two tools in the same site)
 
@@ -271,7 +278,8 @@ on an existing install:
    ```
 
    Then `docker cp platforms.json lti-gateway:/data/platforms.json` and
-   `docker restart lti-gateway`.
+   `docker restart lti-gateway` (`register-platform.sh` does both of these
+   for you).
 
 ## Submitting scores
 
