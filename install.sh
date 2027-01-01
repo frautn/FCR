@@ -108,6 +108,9 @@ fi
 
 set_env OPENAI_API_BASE_URL "$OPENAI_API_BASE_URL"
 set_env OPENAI_API_KEY "$OPENAI_API_KEY"
+# This script always configures the dockerized nginx front end (see step 5
+# below), so start.sh should always start it too.
+set_env START_NGINX "true"
 if [[ "$ENABLE_LTI" == "yes" ]]; then
   set_env START_LTI "true"
   set_env LTI_PUBLIC_URL "https://${LTI_DOMAIN}"
@@ -186,11 +189,8 @@ fi
 # ---------------------------------------------------------------------------
 # 6. Bring everything up
 # ---------------------------------------------------------------------------
-log "Starting application containers"
+log "Starting application containers and nginx"
 "$docker_dir/start.sh"
-
-log "Starting nginx"
-docker compose -f "$docker_dir/docker-compose-nginx.yml" up -d
 
 # ---------------------------------------------------------------------------
 # 7. Optional firewall

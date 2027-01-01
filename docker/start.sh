@@ -58,3 +58,20 @@ case "$start_lti" in
     exit 2
     ;;
 esac
+
+# The dockerized nginx front end (see docker/readme.txt). Its config and TLS
+# certificates must already be in place (rendered by install.sh, or by hand);
+# set START_NGINX=false if nginx runs on the host instead.
+start_nginx="${START_NGINX:-true}"
+case "$start_nginx" in
+  1|true|TRUE|yes|YES)
+    docker compose -f "$script_dir/docker-compose-nginx.yml" up -d
+    ;;
+  0|false|FALSE|no|NO)
+    printf 'Skipping nginx front end container.\n'
+    ;;
+  *)
+    printf 'START_NGINX must be true or false (got: %s).\n' "$start_nginx" >&2
+    exit 2
+    ;;
+esac

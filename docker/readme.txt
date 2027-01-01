@@ -19,11 +19,15 @@ ports can bypass UFW, so restrict them separately.
 
 start.sh
 --------
-It starts Postgres, waits for it to become healthy, starts CloudBeaver, then starts Open WebUI. Set POSTGRES_USER, POSTGRES_PASSWORD, POSTGRES_DB, and OPENAI_API_KEY in the environment before running it; OPENAI_API_BASE_URL is configurable too.
+It starts Postgres, waits for it to become healthy, starts CloudBeaver, starts Open WebUI, optionally the LTI gateway, then the dockerized nginx front end. Set POSTGRES_USER, POSTGRES_PASSWORD, POSTGRES_DB, and OPENAI_API_KEY in the environment before running it; OPENAI_API_BASE_URL is configurable too.
 
 For an external database, set START_POSTGRES=false and provide DATABASE_URL. Postgres credentials here configure the database; Open WebUI user accounts are created through its web interface.
 
 START_POSTGRES=false also skips CloudBeaver.
+
+START_NGINX=false skips the dockerized nginx front end (see "nginx (dockerized front end)" below); use this if nginx runs on the host instead. It defaults to true, and its config and TLS certificates must already be in place before start.sh is run (install.sh takes care of this).
+
+stop.sh and remove.sh always stop/remove the nginx container regardless of START_NGINX; this is harmless when it was never started.
 
 .env
 Keep the file out of Git and restrict its permissions with chmod 600 docker/.env; it contains secrets.
